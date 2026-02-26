@@ -22,6 +22,19 @@ const fortunes = [
   "Very doubtful",
 ]
 
+const answer = document.querySelector('#answer');
+const ask = document.querySelector('#ask-btn');
+const eight = document.querySelector('#eight');
+
+
+ask.addEventListener('click', () => {
+  eight.style.display = 'none';
+  const fortuneAnswer = Math.round(Math.random() * fortunes.length)
+  answer.style.display = 'block';
+  answer.textContent = fortunes[fortuneAnswer];
+});
+
+
 /* 
 TODO:
 - [ ] Add an event listener to the ask button that:

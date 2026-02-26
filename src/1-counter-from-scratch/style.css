@@ -1,0 +1,26 @@
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: black;
+    color: white;
+    width: fit-content;
+    padding: 0 0.5%;
+}
+
+div>p {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+li {
+    list-style: none;
+    font-size: 1.2rem;
+}
