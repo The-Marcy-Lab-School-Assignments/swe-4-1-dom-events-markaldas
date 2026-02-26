@@ -32,8 +32,11 @@ document.querySelector('#my-button').style.color = 'red';
 But an error is thrown.
 
 1. What is the error (be specific)?
+It will be a *TypeError*
 2. Why does this error occur?
-3. What can be done to fix it?
+This error occurs because the Javascript file `index.js` is in the head section so it runs before it reads the rest of the HTML page, making the button element not exist yet. So `document.querySelector('#my-button')` returns null, and tying to access the style property of null will result in a TypeError.
+3. What can you do to fix it?
+What you need to do to fix it is just have the `<script>index.js</script>` on the bottom of the `<body>` element, so that the html loads first and then the js file could use it.
 
 **Your Answer:**
 
@@ -58,8 +61,9 @@ div.addEventListener('click', (event) => {
 ```
 
 When a user clicks the button, both `event.target` and `event.currentTarget` are logged. Explain what each property represents in this scenario and why they might be different.
-
 **Your Answer:**
+The `event.target` is the element that triggered the event, and `event.currentTarget` is the element that is handling the event, the one that the listener is attached to, so in this case the `<div>` element. In this scenario `event.target` logs the button, and `event.currentTarget` logs the container `<div>` element. They might be different because like in this case the `event.target` the button is the one being clicked and then the event bubbles up threw its parents until it goes to the element that is listening for the event which in this case is the `<div>`.
+
 
 ## Question 3: Creating Elements Dynamically
 
@@ -95,6 +99,7 @@ document.body.append(productCard);
 However, when the page loads and the code is executed, the user isn't able to see the image, product name or product price. What is the issue with this code?
 
 **Your Answer:**
+The issue with the code is that he is appending the div element to the document.body but the div element is empty since he hasn't appended the other elements in the div yet. So what he has to do is `productCard.append(productImg, productName, productPrice)` this will set the img, name, and price elements into the div and then he could append the div element to the body with `document.body.append(productCard);`
 
 
 ## Question 4: Event Delegation and event.target.closest()
@@ -132,7 +137,12 @@ todoList.addEventListener('click', (event) => {
 ```
 
 1. What is the name for this approach to event handling? What is the alternative and why is this approach better?
-2. Explain what the `event.target.closest('li')` method does and why it is essential to this approach.
+
+The approach is called **event delegation**. The alternative is adding each event listener to each `<li>` element. Event delegation is better because it reduces the number of listeners which improves performance and works automatically for dynamically added elements.
+
+2. Explain what the `event.target.closest('li')` method does and why it is essential to this approach. 
+
+The `event.target.closest('li')` method starts from the element that was clicked and travels up the DOM tree until it finds the nearest ancestor of the element that was specified. 
 
 **Your Answer:**
 
@@ -144,3 +154,6 @@ Do some independent learning and reading about the `querySelectorAll()` method. 
 2. What is the difference between a `NodeList` and an array? Why is it important to know this difference?
 
 **Your Answer:**
+The `querySelectorAll()` selects all elements that match the specified selectors. Example: `.classes`, `#ids`, element name `<p>`. The `querySelector()` selects the first element that match the specified selector. Example: `.classes`, `#ids`, element name `<p>`. 
+
+The difference between `nodeList` and an array is `nodeList` is a collection of *DOM nodes* which is basically an element which gets transformed to a object in the HTML tree, example: `const items = document.querySelectorAll('li')` means a `nodeList` with all the li elements. `nodeList` are not mutable unlike arrays, and you can't use many array methods on it. Its important to know the difference because if you want to mutate a nodeList or treat it like an array it won't work as intended and you have to know how to change it to an array by using `Array.from()` or the spread operator `[...]`.
